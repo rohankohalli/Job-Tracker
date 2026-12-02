@@ -1,6 +1,7 @@
 import { GoogleGenAI } from '@google/genai'
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
+const ANALYSIS_UNAVAILABLE_MESSAGE = 'We couldn’t complete the analysis. Please try again in a moment.'
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -34,7 +35,7 @@ export async function generateJSON(prompt) {
         continue
       }
 
-      console.warn(`Primary Model completely failed: ${err.message}. Cascading to Backup Model (gemini-flash-lite-latest)...`)
+      console.warn(`Primary model gemini-4-hydrogen failed: ${err.message}. Trying fallback model gemini-3.8-flash.`)
       break // Break to fallback step
     }
   }
@@ -48,7 +49,13 @@ export async function generateJSON(prompt) {
     })
     return JSON.parse(backupResponse.text)
   } catch (backupErr) {
-    console.error(`LLM Error: Backup model also failed:`, backupErr.message)
-    throw backupErr
+    console.error('LLM generation failed for both configured models.', {
+      fallbackError: backupErr.message,
+    })
+    const error = new Error(ANALYSIS_UNAVAILABLE_MESSAGE)
+    error.status = 503
+    error.code = 'AI_ANALYSIS_UNAVAILABLE'
+    error.cause = backupErr
+    throw error
   }
 }

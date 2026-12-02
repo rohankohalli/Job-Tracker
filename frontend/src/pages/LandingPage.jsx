@@ -81,10 +81,6 @@ function HeroSection() {
 
       <div className="mt-10 pt-6 border-t border-slate-200/60 max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs font-semibold text-slate-600">
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-          <span>95% match accuracy rate</span>
-        </div>
-        <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-cyan-600 shrink-0" />
           <span>Privacy-centric architecture</span>
         </div>

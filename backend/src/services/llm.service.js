@@ -2,7 +2,7 @@ import { GoogleGenAI } from '@google/genai'
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
 const ANALYSIS_UNAVAILABLE_MESSAGE = 'We couldn’t complete the analysis. Please try again in a moment.'
-const PRIMARY_MODEL = process.env.GEMINI_PRIMARY_MODEL || 'gemini-3.8-flash'
+const PRIMARY_MODEL = process.env.GEMINI_PRIMARY_MODEL || 'gemini-3.6-flash'
 const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash-lite'
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))

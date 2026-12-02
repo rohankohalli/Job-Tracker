@@ -72,13 +72,40 @@ ${resume.content}
 export async function generateInterviewPrep(jobId) {
   const { analysis, resume, missingSkills } = await getContext(jobId)
   const result = await generateJSON(Interview_Prep_Prompt(analysis, resume, missingSkills))
+  if (!result || typeof result.opening_advice !== 'string' || !Array.isArray(result.questions) || result.questions.length === 0) {
+    throw invalidPrepResponse('interview prep')
+  }
+  if (result.questions.some(question =>
+    !question || typeof question.question !== 'string' ||
+    typeof question.likely_reason !== 'string' || typeof question.coaching_tip !== 'string'
+  )) {
+    throw invalidPrepResponse('interview prep')
+  }
   return await savePrepMaterial(jobId, 'interview_prep', result)
 }
 
 export async function generateResumeTailor(jobId) {
   const { analysis, resume, missingSkills } = await getContext(jobId)
   const result = await generateJSON(Resume_Tailor_Prompt(analysis, resume, missingSkills))
+  if (!result || !Array.isArray(result.suggestions) || result.suggestions.length === 0 ||
+      typeof result.full_tailored_resume !== 'string' || !result.full_tailored_resume.trim() ||
+      typeof result.tailored_summary !== 'string' || !result.tailored_summary.trim()) {
+    throw invalidPrepResponse('resume suggestions')
+  }
+  if (result.suggestions.some(suggestion =>
+    !suggestion || typeof suggestion.original_bullet_concept !== 'string' ||
+    typeof suggestion.suggested_rewrite !== 'string' || typeof suggestion.reasoning !== 'string'
+  )) {
+    throw invalidPrepResponse('resume suggestions')
+  }
   return await savePrepMaterial(jobId, 'resume_tailor', result)
+}
+
+function invalidPrepResponse(section) {
+  const error = new Error(`We couldn’t create ${section}. Please try again in a moment.`)
+  error.status = 502
+  error.code = 'AI_INVALID_RESPONSE'
+  return error
 }
 
 export async function getPrepMaterials(jobId) {

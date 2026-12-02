@@ -81,7 +81,7 @@ export default function JobDetail() {
 
   return (
     <div className="space-y-6 pb-20">
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-primary transition-colors mb-2">
+      <Link to="/dashboard" className="inline-flex items-center gap-1 text-sm text-slate-500 hover:text-primary transition-colors mb-2">
         <ArrowLeft className="w-4 h-4" /> Back to jobs
       </Link>
 

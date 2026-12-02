@@ -31,7 +31,7 @@ export default function Layout() {
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-sans text-slate-900 selection:bg-blue-100 selection:text-blue-900">
       <header className="bg-white/80 backdrop-blur-xl border-b border-slate-200/60 sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2.5 group">
+          <Link to={user ? "/dashboard" : "/"} className="flex items-center gap-2.5 group">
             <div className="group-hover:rotate-6 transition-transform">
               <CatalystLogo className="w-10 h-10" />
             </div>

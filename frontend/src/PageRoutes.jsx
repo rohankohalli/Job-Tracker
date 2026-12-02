@@ -8,6 +8,7 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import Profile from './pages/Profile'
 import ProtectedRoute from './ProtectedRoutes'
+import PublicOnlyRoute from './PublicOnlyRoute'
 import PageNotFound from './pages/PageNotFound'
 import ForgotPassword from './pages/ForgotPassword'
 import LandingPage from './pages/LandingPage'
@@ -16,7 +17,9 @@ export default function pageRoutes() {
     return (
         <Routes>
             <Route element={<Layout />}>
-                <Route path="/" element={<LandingPage />} />
+                <Route element={<PublicOnlyRoute />}>
+                    <Route path="/" element={<LandingPage />} />
+                </Route>
                 <Route element={<ProtectedRoute />}>
                     <Route path="dashboard" element={<JobList />} />
                     <Route path="search" element={<JobSearch />} />
@@ -25,10 +28,11 @@ export default function pageRoutes() {
                     <Route path="profile" element={<Profile />} />
                 </Route>
             </Route>
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-
-            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route element={<PublicOnlyRoute />}>
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/forgot-password" element={<ForgotPassword />} />
+            </Route>
             <Route path="*" element={<PageNotFound />} />
         </Routes>
 

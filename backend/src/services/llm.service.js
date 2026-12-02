@@ -48,7 +48,7 @@ export async function generateJSON(prompt) {
     })
     return JSON.parse(backupResponse.text)
   } catch (backupErr) {
-    console.error(`LLM Error: Backup model [gemini-flash-lite-latest] also failed:`, backupErr.message)
+    console.error(`LLM Error: Backup model also failed:`, backupErr.message)
     throw backupErr
   }
 }

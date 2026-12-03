@@ -216,6 +216,7 @@ export default function JobSearch() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               autoComplete='on'
+              aria-label="Job title or keyword"
               placeholder="Job Title or Keyword (e.g. React)"
               className="block w-full pl-14 pr-4 py-4 text-base border-2 border-slate-200 rounded-2xl bg-white focus:outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all shadow-sm font-medium"
             />
@@ -231,16 +232,17 @@ export default function JobSearch() {
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               autoComplete='on'
+              aria-label="Location"
               placeholder="Location (e.g. Bangalore, Pune)"
               className="block w-full pl-14 pr-4 py-4 text-base border-2 border-slate-200 rounded-2xl bg-white focus:outline-none focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500 transition-all shadow-sm font-medium"
             />
           </div>
         </div>
 
-        <div className="gap-1 flex items-center">
-          <SlidersHorizontal />
+        <div className="gap-2 flex flex-wrap items-center">
+          <SlidersHorizontal className="shrink-0 text-slate-500" aria-hidden="true" />
           <select className='filters' name="jobType" id="jobType" value={filters.jobType}
-            onChange={handleFilterChange}>
+            onChange={handleFilterChange} aria-label="Job type">
             <option value="">Select Job Type</option>
             <option value="full_time">Full Time</option>
             <option value="part_time">Part Time</option>
@@ -249,7 +251,7 @@ export default function JobSearch() {
           </select>
 
           <select className='filters' name="datePosted" id="datePosted" value={filters.datePosted}
-            onChange={handleFilterChange}>
+            onChange={handleFilterChange} aria-label="Date posted">
             <option value="">Select Date Posted</option>
             <option value="since yesterday">Last 24 hours</option>
             <option value="in the last 3 days">Last 3 days</option>
@@ -258,7 +260,7 @@ export default function JobSearch() {
           </select>
 
           <select className='filters' name="workMode" id="workMode" value={filters.workMode}
-            onChange={handleFilterChange}>
+            onChange={handleFilterChange} aria-label="Work mode">
             <option value="">Select Work Mode</option>
             <option value="on-site">On-site</option>
             <option value="remote">Remote</option>
@@ -266,7 +268,7 @@ export default function JobSearch() {
           </select>
 
           <select className='filters' name="experience" id="experience" value={filters.experience}
-            onChange={handleFilterChange}>
+            onChange={handleFilterChange} aria-label="Experience level">
             <option value="">Select Experience</option>
             <option value="internship">Internship</option>
             <option value="entry level">Entry Level</option>

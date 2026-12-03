@@ -84,14 +84,14 @@ export default function Register() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-950 uppercase ml-1">Mobile Number *</label>
+            <label className="text-xs font-bold text-slate-950 uppercase ml-1">Mobile Number (optional)</label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                   <Phone className="h-4 w-4" />
                 </div>
                 <input
-                  type="text"
-                  required
+                  type="tel"
+                  autoComplete="tel"
                   value={formData.mobileNo}
                   onChange={(e) => setFormData({ ...formData, mobileNo: e.target.value })}
                   className="w-full pl-11 pr-4 py-3 bg-slate-50 border-2 border-slate-100 text-slate-950 rounded-xl focus:ring-0 focus:border-blue-600 outline-none transition-colors font-medium text-sm"

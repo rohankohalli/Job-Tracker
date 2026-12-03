@@ -162,7 +162,7 @@ export default function AddJob() {
               </div>
               <div>
                 <h3 className="text-xl font-bold text-white tracking-tight leading-none">Magic Quick Fill</h3>
-                <p className="text-blue-100/80 text-xs font-bold uppercase tracking-widest mt-1">Powered by Gemini AI</p>
+                <p className="text-blue-100/80 text-xs font-bold uppercase tracking-widest mt-1">AI-assisted job details</p>
               </div>
             </div>
 

@@ -11,14 +11,8 @@ import {
   FileText,
   Layers,
   ChevronRight,
-  RefreshCw,
   Target,
   Building2,
-  Play,
-  Pause,
-  Volume2,
-  Maximize,
-  X,
   Upload,
   BarChart3,
   SlidersHorizontal
@@ -48,16 +42,15 @@ function HeroSection() {
       </div>
 
       <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-slate-900 max-w-4xl mx-auto leading-[1.15]">
-        Land the right job faster with{' '}
+        Make each job application more{' '}
         <span className="bg-linear-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent">
-          AI-powered
+          intentional
         </span>{' '}
-        resume matching
+        with a clearer plan
       </h1>
 
       <p className="mt-6 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal">
-        Say goodbye to random job application spam. Career Compass AI pairs deep semantic job matching
-        with intuitive review controls, putting you firmly in command of your application strategy.
+        Track roles, review job requirements, compare your resume with each job, and prepare for interviews in one place.
       </p>
 
       <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -82,11 +75,11 @@ function HeroSection() {
       <div className="mt-10 pt-6 border-t border-slate-200/60 max-w-2xl mx-auto flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs font-semibold text-slate-600">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-cyan-600 shrink-0" />
-          <span>Privacy-centric architecture</span>
+          <span>Job data tied to your account</span>
         </div>
         <div className="flex items-center gap-2">
           <FileCheck className="w-4 h-4 text-blue-600 shrink-0" />
-          <span>ATS-optimized format guarantees</span>
+          <span>Resume match estimates, not hiring predictions</span>
         </div>
       </div>
     </section>
@@ -95,22 +88,12 @@ function HeroSection() {
 
 // 2. Interactive Product Preview Mockup
 function InteractiveMockup() {
-  const [analyzing, setAnalyzing] = useState(false)
-  const [fitScore, setFitScore] = useState(88)
+  const fitScore = 88
   const [activePrepTab, setActivePrepTab] = useState(null)
-  const [analysisRan, setAnalysisRan] = useState(false)
-
-  const handleRunAnalysis = () => {
-    setAnalyzing(true)
-    setTimeout(() => {
-      setAnalyzing(false)
-      setFitScore(92)
-      setAnalysisRan(true)
-    }, 1200)
-  }
 
   return (
     <div id="interactive-preview" className="my-8 scroll-mt-24">
+      <p className="mb-3 text-center text-xs font-semibold text-slate-500">Illustrative preview using sample data; no live analysis is running here.</p>
       <div className="bg-white rounded-2xl md:rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/50 overflow-hidden">
         {/* Header Bar */}
         <div className="bg-slate-50/80 px-6 py-4 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
@@ -132,10 +115,10 @@ function InteractiveMockup() {
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Active Analysis
+              Sample Preview
             </span>
             <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-50 text-cyan-700 border border-cyan-200">
-              ATS Fit Score: {fitScore}%
+              Example Match: {fitScore}%
             </span>
           </div>
         </div>
@@ -209,20 +192,20 @@ function InteractiveMockup() {
                   Resume Match Scoring
                 </h3>
               </div>
-              <span className="text-xs text-emerald-600 font-bold">Live Scoring</span>
+              <span className="text-xs text-emerald-600 font-bold">Sample score</span>
             </div>
 
             <div className="p-4 rounded-xl border-2 border-dashed border-cyan-200 bg-cyan-50/30 text-center hover:bg-cyan-50/50 transition-colors">
               <div className="w-10 h-10 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center mx-auto mb-2">
                 <UploadCloud className="w-5 h-5" />
               </div>
-              <p className="text-xs font-bold text-slate-800">Senior_Fullstack_Resume.pdf</p>
-              <p className="text-[11px] text-slate-500 mt-0.5">Uploaded & parsed • 142 KB (PDF)</p>
+              <p className="text-xs font-bold text-slate-800">Example resume</p>
+              <p className="text-[11px] text-slate-500 mt-0.5">Sample data • no file uploaded</p>
             </div>
 
             <div className="p-4 rounded-xl bg-linear-to-br from-emerald-500/10 via-cyan-500/10 to-blue-500/10 border border-emerald-200">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold uppercase tracking-tight text-slate-700">Overall Fit Score</span>
+                <span className="text-xs font-bold uppercase tracking-tight text-slate-700">Example Match Score</span>
                 <span className="text-lg font-black text-emerald-700">{fitScore}%</span>
               </div>
               <div className="h-2.5 w-full bg-slate-200/80 rounded-full overflow-hidden">
@@ -233,7 +216,7 @@ function InteractiveMockup() {
               </div>
               <p className="text-[11px] font-semibold text-emerald-800 mt-2 flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                {fitScore >= 90 ? 'Exceptional Match • Priority Interview Target' : 'Strong Match for Senior & Staff SDE Roles'}
+                Example output only. This does not predict an ATS result or hiring decision.
               </p>
             </div>
 
@@ -241,12 +224,12 @@ function InteractiveMockup() {
               <div>
                 <div className="flex justify-between text-xs font-semibold text-slate-600 mb-1">
                   <span>Core Tech Skills Match</span>
-                  <span className="font-bold text-slate-900">{analysisRan ? '96%' : '92%'}</span>
+                  <span className="font-bold text-slate-900">92%</span>
                 </div>
                 <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                   <div
                     className="h-full bg-blue-600 transition-all duration-700"
-                    style={{ width: analysisRan ? '96%' : '92%' }}
+                    style={{ width: '92%' }}
                   />
                 </div>
               </div>
@@ -254,12 +237,12 @@ function InteractiveMockup() {
               <div>
                 <div className="flex justify-between text-xs font-semibold text-slate-600 mb-1">
                   <span>Experience & Seniority Fit</span>
-                  <span className="font-bold text-slate-900">{analysisRan ? '89%' : '85%'}</span>
+                  <span className="font-bold text-slate-900">85%</span>
                 </div>
                 <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                   <div
                     className="h-full bg-cyan-500 transition-all duration-700"
-                    style={{ width: analysisRan ? '89%' : '85%' }}
+                    style={{ width: '85%' }}
                   />
                 </div>
               </div>
@@ -267,40 +250,23 @@ function InteractiveMockup() {
               <div>
                 <div className="flex justify-between text-xs font-semibold text-slate-600 mb-1">
                   <span>ATS Keyword Density</span>
-                  <span className="font-bold text-slate-900">{analysisRan ? '94%' : '90%'}</span>
+                  <span className="font-bold text-slate-900">90%</span>
                 </div>
                 <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                   <div
                     className="h-full bg-emerald-500 transition-all duration-700"
-                    style={{ width: analysisRan ? '94%' : '90%' }}
+                    style={{ width: '90%' }}
                   />
                 </div>
               </div>
             </div>
 
-            <button
-              onClick={handleRunAnalysis}
-              disabled={analyzing}
-              className="mt-2 w-full py-3 px-4 rounded-xl bg-linear-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-xs shadow-md shadow-cyan-600/20 hover:shadow-cyan-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75"
+            <Link
+              to="/register"
+              className="mt-2 w-full py-3 px-4 rounded-xl bg-linear-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-xs shadow-md shadow-cyan-600/20 hover:shadow-cyan-600/30 transition-all flex items-center justify-center gap-2"
             >
-              {analyzing ? (
-                <>
-                  <RefreshCw className="w-4 h-4 animate-spin" />
-                  Analyzing Resume Semantic Vectors...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="w-4 h-4" />
-                  {analysisRan ? 'Re-run Deep Match Analysis' : 'Run Deep Match Analysis'}
-                </>
-              )}
-            </button>
-
-            {analysisRan && (
-              <p className="text-[11px] text-center text-emerald-600 font-semibold">
-                ✨ Deep analysis complete: +4% score optimization applied!
-              </p>
-            )}
+              <Sparkles className="w-4 h-4" /> Try it with your own resume
+            </Link>
           </div>
         </div>
 
@@ -309,7 +275,7 @@ function InteractiveMockup() {
           <div className="flex items-center gap-2 mb-4">
             <Sparkles className="w-4 h-4 text-cyan-600" />
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700">
-              AI Interview Prep & Application Tools
+              Sample Interview Prep
             </h4>
           </div>
 
@@ -322,7 +288,7 @@ function InteractiveMockup() {
                     onClick={() => setActivePrepTab(activePrepTab === 'behavioral' ? null : 'behavioral')}
                     className="text-xs font-bold text-cyan-600 hover:text-cyan-700 transition-colors flex items-center gap-1 cursor-pointer"
                   >
-                    {activePrepTab === 'behavioral' ? 'Hide' : 'Generate Questions'}
+                    {activePrepTab === 'behavioral' ? 'Hide sample' : 'View sample questions'}
                     <ChevronRight className={`w-3.5 h-3.5 transition-transform ${activePrepTab === 'behavioral' ? 'rotate-90' : ''}`} />
                   </button>
                 </div>
@@ -349,7 +315,7 @@ function InteractiveMockup() {
                     onClick={() => setActivePrepTab(activePrepTab === 'technical' ? null : 'technical')}
                     className="text-xs font-bold text-emerald-600 hover:text-emerald-700 transition-colors flex items-center gap-1 cursor-pointer"
                   >
-                    {activePrepTab === 'technical' ? 'Hide' : 'Generate Prep'}
+                    {activePrepTab === 'technical' ? 'Hide sample' : 'View sample prep'}
                     <ChevronRight className={`w-3.5 h-3.5 transition-transform ${activePrepTab === 'technical' ? 'rotate-90' : ''}`} />
                   </button>
                 </div>
@@ -390,16 +356,16 @@ function HowItWorksSection() {
       icon: Upload,
       title: "Upload or Paste Your Resume",
       description:
-        "Drop in your resume in any standard format (PDF, DOCX, or plain text). Our parsing engine breaks down your background without formatting loss.",
-      featureBadge: "Zero data retention guarantee"
+        "Upload a PDF or DOCX, or paste resume text. The app extracts text to compare with the selected job.",
+      featureBadge: "Resume comparison for each role"
     },
     {
       number: "03",
       icon: Target,
-      title: "Get Fit Score & Gap Analysis",
+      title: "Get a Match Estimate & Skill Gaps",
       description:
-        "Receive an instant multi-dimensional match score, detailed gap breakdown, and actionable suggestions to improve your resume before applying.",
-      featureBadge: "ATS gap closure guidance"
+        "Review a resume-to-role estimate and see which listed skills appear to be present or missing.",
+      featureBadge: "Role-specific match and gap view"
     }
   ]
 
@@ -465,30 +431,30 @@ function FeaturesSection() {
     {
       icon: Layers,
       color: "text-cyan-600 bg-cyan-50 border-cyan-100",
-      title: "JD Semantic Deconstruction",
+      title: "Job Description Analysis",
       description:
-        "Extracts hidden keywords, required competencies, and implied technical stacks far beyond naive keyword matching."
+        "Summarizes role requirements and skills from a job description so they are easier to review."
     },
     {
       icon: BarChart3,
       color: "text-blue-600 bg-blue-50 border-blue-100",
-      title: "Multi-dimensional Scoring",
+      title: "Resume-to-Role Match Estimate",
       description:
-        "Evaluates hard skills match, years of experience, seniority calibration, and ATS compatibility for 360° visibility."
+        "Compares skill overlap, role title, experience, writing, and education signals. Use the score as a guide, not a hiring prediction."
     },
     {
       icon: Sparkles,
       color: "text-emerald-600 bg-emerald-50 border-emerald-100",
-      title: "Precision Gap Identification",
+      title: "Skill Gap Highlights",
       description:
-        "Pinpoints missing keywords and suggests natural additions to bullet points without robotic keyword stuffing."
+        "Shows which job requirements appear in your resume text so you can decide what to review or update."
     },
     {
       icon: SlidersHorizontal,
       color: "text-indigo-600 bg-indigo-50 border-indigo-100",
       title: "Human-in-the-Loop Review",
       description:
-        "Zero black-box automation. Every suggestion is editable with full user approval before touching your actual resume."
+        "Review generated suggestions before deciding whether to apply them to your own resume."
     }
   ]
 

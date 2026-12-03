@@ -16,6 +16,6 @@ export const logout = async () => {
 }
 
 export const refreshToken = async () => {
-  const response = await apiClient.post('/users/refresh')
+  const response = await apiClient.post('/users/refresh', {}, { timeout: 12000 })
   return response.data
 }

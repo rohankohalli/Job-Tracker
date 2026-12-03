@@ -16,8 +16,9 @@ function App() {
         data-tally-auto-close="5000"
         data-tally-form-events-forwarding="1"
         aria-label="Send feedback or report a problem"
+        title="Send feedback or report a problem"
       >
-        Feedback
+        <img src="/feedback-icon.png" alt="" aria-hidden="true" />
       </button>
     </>
   )

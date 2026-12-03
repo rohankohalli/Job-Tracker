@@ -4,7 +4,7 @@ import { generateAccessToken, generateRefreshToken } from '../middleware/token.j
 import User from '../models/User.model.js'
 
 export async function register(userData) {
-    const { name, email, mobileNo, password } = userData
+    const { name, email, mobileNo = '', password } = userData
     const existing = await User.findOne({ where: { email } })
     if (existing) return { error: "Email already in use" }
 

@@ -36,8 +36,8 @@ export const registerRules = [
     .isLength({ min: 8, max: 64 }).withMessage('Password must be between 8 and 64 characters'),
 
   body('mobileNo')
+    .optional({ checkFalsy: true })
     .trim()
-    .notEmpty().withMessage('Mobile number is required')
     .isLength({ min: 7, max: 20 }).withMessage('Mobile number must be between 7 and 20 digits')
     .matches(/^[0-9+\-\s()]{7,20}$/).withMessage('Invalid mobile number format'),
 

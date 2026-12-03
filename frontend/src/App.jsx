@@ -7,6 +7,18 @@ function App() {
     <>
       <Analytics />
       <PageRoutes />
+      <button
+        type="button"
+        className="feedback-launcher"
+        data-tally-open="e5eKE0"
+        data-tally-width="350"
+        data-tally-hide-title="1"
+        data-tally-auto-close="5000"
+        data-tally-form-events-forwarding="1"
+        aria-label="Send feedback or report a problem"
+      >
+        Feedback
+      </button>
     </>
   )
 }

@@ -69,7 +69,12 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider value={value}>
-      {!loading && children}
+      {loading ? (
+        <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-slate-50 text-slate-600" role="status" aria-live="polite">
+          <span className="h-6 w-6 rounded-full border-2 border-slate-200 border-t-primary animate-spin" aria-hidden="true" />
+          <p className="text-sm font-medium">Restoring your session…</p>
+        </div>
+      ) : children}
     </AuthContext.Provider>
   )
 }

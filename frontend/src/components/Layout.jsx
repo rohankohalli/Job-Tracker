@@ -1,5 +1,5 @@
 import { Outlet, Link, useLocation } from 'react-router-dom'
-import { Plus, LayoutGrid, Target, Search, LogOut } from 'lucide-react'
+import { Plus, LayoutGrid, Search, LogOut } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
 function CatalystLogo({ className = 'w-8 h-8' }) {
@@ -64,19 +64,12 @@ export default function Layout() {
                   className={`text-sm font-bold transition-colors flex items-center gap-2 ${location.pathname === '/addjob' ? 'text-primary' : 'text-slate-500 hover:text-slate-900'
                     }`}
                 >
-                  <Target className="w-4 h-4" />
-                  Tracker
+                  <Plus className="w-4 h-4" />
+                  Track Opportunity
                 </Link>
               </nav>
 
               <div className="flex items-center gap-4">
-                <Link to="/addjob"
-                  className="hidden sm:flex items-center gap-2 bg-slate-900 text-white px-5 py-2.5 rounded-2xl hover:bg-slate-800 transition-all text-sm font-bold shadow-lg shadow-slate-200"
-                >
-                  <Plus className="w-4 h-4" />
-                  Track Opportunity
-                </Link>
-
                 <button
                   onClick={handleLogout}
                   className="hidden sm:flex items-center gap-0.5 text-red-500 hover:text-red-700 font-bold transition-colors ml-4 cursor-pointer"

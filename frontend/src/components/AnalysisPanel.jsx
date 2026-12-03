@@ -48,7 +48,7 @@ export default function AnalysisPanel({ jobId, hasDescription }) {
         <h3 className="text-lg font-medium text-slate-800 mb-2">AI Job Description Analysis</h3>
         <p className="text-slate-500 mb-4 text-sm max-w-md mx-auto">
           {hasDescription
-            ? "Extract key requirements, nice-to-haves, and potential red flags automatically using Gemini."
+            ? "Extract key requirements, nice-to-haves, and potential red flags automatically."
             : "You need to add a job description to analyze it."}
         </p>
         <button

@@ -139,6 +139,9 @@ export default function ScoreCard({ jobId, isAnalyzed }) {
           </h3>
         </div>
         <form onSubmit={handleScore} className="p-4 space-y-4">
+          <p className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
+            When you click Analyze, extracted resume text is saved with this job and processed by an AI service. Upload only a resume you're comfortable having processed.
+          </p>
           {!isAnalyzed && (
             <div className="p-3 bg-amber-50 text-amber-800 text-sm rounded flex gap-2">
               <AlertCircle className="w-5 h-5 shrink-0" />
@@ -241,7 +244,7 @@ export default function ScoreCard({ jobId, isAnalyzed }) {
           </div>
           <div>
             <h3 className="font-bold text-slate-800 leading-none">Match Analysis</h3>
-            <p className="text-[10px] text-slate-400 uppercase font-black mt-1 tracking-widest">ATS Professional Model</p>
+            <p className="text-[10px] text-slate-500 mt-1">Estimated resume-to-role match</p>
           </div>
         </div>
         <div className="flex flex-col items-end">
@@ -283,7 +286,7 @@ export default function ScoreCard({ jobId, isAnalyzed }) {
         {((resume.explanation?.matched_skills && resume.explanation.matched_skills.length > 0) ||
           (resume.explanation?.missing_skills && resume.explanation.missing_skills.length > 0)) && (
             <div className="space-y-4 pt-6 border-t border-slate-100">
-              <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest">ATS Keyword Scanner</h4>
+              <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest">Keyword overlap</h4>
               <div className="grid grid-cols-1 gap-4">
                 {resume.explanation.matched_skills?.length > 0 && (
                   <div className="space-y-2">

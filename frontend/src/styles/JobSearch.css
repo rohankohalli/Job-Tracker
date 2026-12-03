@@ -1,4 +1,6 @@
 .filters {
+    flex: 1 1 140px;
+    min-width: 0;
     padding: 6px 8px;
     border: 1px solid #cbd5e1;
     border-radius: 6px;

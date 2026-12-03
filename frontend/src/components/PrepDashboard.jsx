@@ -189,7 +189,7 @@ export default function PrepDashboard({ jobId, isScored }) {
                   ))
                 ) : (
                   <div className="py-10 text-center">
-                    <p className="text-sm text-slate-400">ATS-focused suggestions to match JD language.</p>
+                    <p className="text-sm text-slate-400">Role-focused suggestions to match the job description.</p>
                   </div>
                 )}
               </div>
